@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carinhas de Natal | +300 personagens editáveis no Canva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --vermelho:#dc2626;
+    --vermelho-esc:#a51b1b;
+    --verde:#166534;
+    --verde-esc:#0b3d22;
+    --verde-claro:#e6f4ea;
+    --verde-borda:#b9e0c5;
+    --dourado:#f5c242;
+    --fundo:#faf7f1;
+    --texto:#1a1d1a;
+    --cinza:#5f6360;
+    --borda:#ece6da;
+    --raio:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Inter",system-ui,sans-serif;color:var(--texto);background:var(--fundo);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  h1,h2,h3{font-family:"Archivo","Arial Black",sans-serif;font-weight:900;line-height:1.08;letter-spacing:-.025em}
+  .wrap{width:100%;max-width:1020px;margin:0 auto;padding:0 20px}
+  .narrow{max-width:700px}
+  section{padding:72px 0}
+  .center{text-align:center}
+  .branco{background:#fff}
+  .eyebrow{display:inline-flex;align-items:center;gap:6px;background:var(--verde-claro);color:var(--verde);font-weight:700;font-size:.88rem;padding:7px 16px;border-radius:999px}
+  .kicker{font-family:"Archivo",sans-serif;font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--vermelho)}
+  .titulo-secao{font-size:clamp(1.8rem,4.2vw,2.7rem);margin:12px 0 12px}
+  .sub{color:var(--cinza);font-size:1.08rem;max-width:620px;margin:0 auto}
+  .destaque-txt{color:var(--vermelho)}
+
+  /* ---------- Faixa de topo ---------- */
+  .topbar{background:var(--verde);color:#fff;text-align:center;font-weight:700;font-size:.95rem;padding:10px 16px;
+    display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:50}
+  .topbar em{font-style:normal;color:var(--dourado)}
+  .topbar .relogio{background:var(--verde-esc);border-radius:8px;padding:3px 10px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:44px 0 30px}
+  .hero h1{font-size:clamp(2.1rem,5.6vw,3.6rem);margin:20px auto 18px;max-width:820px}
+  .hero .sub{font-size:1.12rem;max-width:620px}
+
+  /* ---------- VSL ---------- */
+  .vsl{margin:34px auto 0;max-width:560px}
+  .vsl-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--raio);overflow:hidden;background:#111;
+    box-shadow:0 24px 50px -22px rgba(0,0,0,.45)}
+  .vsl.horizontal{max-width:820px}
+  .vsl-frame.vertical{aspect-ratio:9/16;max-width:380px;margin:0 auto}
+  .vsl-frame iframe,.vsl-frame video{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .vsl-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    color:#fff;text-align:center;padding:20px;background:linear-gradient(160deg,#7f1d1d 0%,var(--vermelho) 45%,var(--verde) 100%)}
+  .vsl-placeholder .play{width:86px;height:86px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.7)}
+  .vsl-placeholder .play::after{content:"";border-left:26px solid #fff;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:6px}
+  .vsl-placeholder strong{font-family:"Archivo",sans-serif;font-size:1.25rem}
+  .vsl-placeholder small{opacity:.85;font-size:.88rem}
+  .vsl-aviso{margin-top:12px;font-size:.9rem;color:var(--cinza);font-weight:600}
+
+  /* ---------- Botões ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--vermelho);color:#fff;text-decoration:none;
+    font-family:"Archivo",sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase;
+    padding:19px 38px;border-radius:14px;border:0;cursor:pointer;
+    box-shadow:0 6px 0 var(--vermelho-esc),0 16px 30px -12px rgba(220,38,38,.55);transition:transform .12s, box-shadow .12s}
+  .btn:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--vermelho-esc),0 12px 24px -12px rgba(220,38,38,.55)}
+  .btn.pulse{animation:pulse 2.4s infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+  .btn.outline{background:#fff;color:var(--verde-esc);border:2px solid var(--verde-esc);box-shadow:none}
+  .btn.outline:hover{background:var(--verde-claro)}
+  .cta-area{margin-top:30px}
+  .selos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:16px;font-weight:600;font-size:.9rem;color:var(--cinza)}
+  .selos span::before{content:"✓ ";color:var(--verde);font-weight:800}
+
+  /* Conteúdo liberado depois do tempo da VSL */
+  .delay{display:none}
+  .delay.liberado{display:block;animation:surgir .6s ease}
+  @keyframes surgir{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* ---------- Imagens com placeholder ---------- */
+  .img-slot{position:relative;overflow:hidden;background:#f1ebe0}
+  .img-slot img{width:100%;height:100%;object-fit:cover}
+  .img-slot.vazio::after{content:attr(data-label);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:12px;color:var(--cinza);font-weight:700;font-size:.9rem;
+    background:repeating-linear-gradient(45deg,#f4eee4,#f4eee4 12px,#eee5d6 12px,#eee5d6 24px)}
+  .img-slot.vazio img{visibility:hidden}
+
+  /* ---------- Galeria ---------- */
+  .carrossel{position:relative;margin-top:32px}
+  .trilho{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 18px;scrollbar-width:none}
+  .trilho::-webkit-scrollbar{display:none}
+  .trilho .img-slot{flex:0 0 78%;max-width:330px;aspect-ratio:4/5;scroll-snap-align:center;border-radius:var(--raio);box-shadow:0 12px 26px -16px rgba(0,0,0,.35)}
+  .seta{position:absolute;top:45%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:#fff;
+    box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:1.6rem;cursor:pointer;color:var(--texto);z-index:2}
+  .seta.esq{left:-8px}.seta.dir{right:-8px}
+
+  /* ---------- Benefícios ---------- */
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));margin-top:36px;text-align:left}
+  .card{background:#fff;border:1px solid var(--borda);border-radius:var(--raio);padding:26px}
+  .card .emoji{width:52px;height:52px;border-radius:14px;background:var(--verde-claro);display:flex;align-items:center;justify-content:center;font-size:1.6rem}
+  .card h3{font-size:1.2rem;margin:14px 0 6px}
+  .card p{color:var(--cinza);font-size:.97rem}
+
+  /* ---------- Bônus ---------- */
+  .bonus-grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:36px;text-align:left}
+  .bonus-card{background:#fff;border:1px solid var(--borda);border-radius:var(--raio);overflow:hidden;display:flex;flex-direction:column;
+    box-shadow:0 10px 30px -20px rgba(0,0,0,.25)}
+  .bonus-card .img-slot{aspect-ratio:16/9}
+  .bonus-card .info{padding:22px;display:flex;flex-direction:column;flex:1}
+  .badge{align-self:flex-start;background:var(--vermelho);color:#fff;font-family:"Archivo",sans-serif;font-weight:800;font-size:.72rem;
+    letter-spacing:.1em;padding:5px 11px;border-radius:999px;text-transform:uppercase}
+  .bonus-card h3{font-size:1.3rem;margin:12px 0 6px}
+  .bonus-card p{color:var(--cinza);font-size:.97rem;flex:1}
+  .preco-bonus{border-top:1px dashed var(--borda);margin-top:16px;padding-top:16px;font-family:"Archivo",sans-serif;font-weight:800}
+  .preco-bonus s{color:#a3a3a3;font-size:.95rem}
+  .preco-bonus b{color:var(--verde);font-size:1.15rem;margin-left:8px;letter-spacing:.03em}
+  .total-bonus{margin-top:26px;background:var(--verde);color:#fff;border-radius:var(--raio);padding:26px;text-align:center}
+  .total-bonus p{font-size:1.05rem;opacity:.9}
+  .total-bonus strong{display:block;font-family:"Archivo",sans-serif;font-weight:900;font-size:1.8rem;margin-top:4px}
+  .total-bonus s{opacity:.7;font-size:1.2rem;margin-right:8px}
+  .total-bonus em{font-style:normal;color:var(--dourado)}
+
+  /* ---------- Planos ---------- */
+  .planos-grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:40px;align-items:start;max-width:860px;margin-left:auto;margin-right:auto}
+  .plano{background:#fff;border:2px solid var(--borda);border-radius:24px;padding:32px 26px;text-align:center;position:relative}
+  .plano.top{border-color:var(--verde);box-shadow:0 30px 60px -30px rgba(22,101,52,.45)}
+  .tag{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:var(--verde);color:#fff;font-family:"Archivo",sans-serif;
+    font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;padding:7px 16px;border-radius:999px;white-space:nowrap}
+  .plano h3{font-size:1.6rem}
+  .plano .desc{color:var(--cinza);font-size:.95rem;margin-top:4px}
+  .plano .img-slot{aspect-ratio:4/3;margin:18px 0 6px;border-radius:16px}
+  .de{color:var(--cinza);margin-top:16px;font-size:.95rem}
+  .por{font-family:"Archivo",sans-serif;font-weight:900;font-size:3.2rem;color:var(--texto);line-height:1;margin:4px 0;letter-spacing:-.03em}
+  .por small{font-size:1.3rem;vertical-align:super;margin-right:2px}
+  .plano.top .por{color:var(--verde)}
+  .unico{font-size:.85rem;color:var(--cinza)}
+  .economia{display:inline-block;background:#fdecec;color:var(--vermelho);font-weight:700;font-size:.88rem;border-radius:999px;padding:5px 14px;margin-top:10px}
+  .lista{list-style:none;text-align:left;margin:22px 0 26px}
+  .lista li{padding:7px 0 7px 34px;position:relative;font-size:.98rem}
+  .lista li::before{content:"✓";position:absolute;left:0;top:7px;width:22px;height:22px;border-radius:50%;background:var(--verde);color:#fff;
+    font-size:.75rem;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .lista li.nao{color:#b5b5b5;text-decoration:line-through}
+  .lista li.nao::before{content:"✕";background:#e4e1db;color:#fff}
+  .lista li b{color:var(--vermelho)}
+  .plano .btn{width:100%;font-size:1rem;padding:17px 18px}
+  .seguro{margin-top:12px;font-size:.84rem;color:var(--cinza)}
+  .seguro::before{content:"🔒 "}
+
+  /* ---------- Garantia ---------- */
+  .garantia-box{background:var(--verde-claro);border:2px solid var(--verde-borda);border-radius:24px;padding:40px 30px;text-align:center}
+  .escudo{width:78px;height:78px;border-radius:50%;background:var(--verde);display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+  .garantia-box h2{font-size:clamp(1.6rem,3.6vw,2.1rem);margin-bottom:10px}
+  .garantia-box p{color:var(--cinza);max-width:520px;margin:0 auto}
+
+  /* ---------- FAQ ---------- */
+  .faq details{background:#fff;border:1px solid var(--borda);border-radius:16px;margin-bottom:12px;padding:0 22px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:1.02rem;padding:20px 0;list-style:none;display:flex;justify-content:space-between;gap:14px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--vermelho);font-size:1.5rem;line-height:1;font-weight:700}
+  .faq details[open] summary::after{content:"–"}
+  .faq details p{padding:0 0 20px;color:var(--cinza)}
+
+  /* ---------- Chamada final ---------- */
+  .final-card{background:#fff;border:1px solid var(--borda);border-radius:28px;padding:48px 28px;text-align:center;box-shadow:0 20px 50px -30px rgba(0,0,0,.25)}
+  .final-card h2{font-size:clamp(1.9rem,4.4vw,2.8rem);margin:10px 0 14px}
+
+  /* ---------- Rodapé ---------- */
+  footer{background:var(--verde-esc);color:#bfd8c8;text-align:center;padding:36px 20px;font-size:.9rem}
+  footer strong{color:#fff}
+  footer p+p{margin-top:8px}
+
+  /* ---------- Pop-up ---------- */
+  .popup-bg{position:fixed;inset:0;background:rgba(10,15,10,.72);display:none;align-items:center;justify-content:center;padding:18px;z-index:99}
+  .popup-bg.aberto{display:flex}
+  .popup{background:#fff;border-radius:24px;max-width:440px;width:100%;padding:30px 24px;text-align:center;position:relative;max-height:94vh;overflow:auto}
+  .popup .fechar{position:absolute;top:10px;right:14px;border:0;background:none;font-size:1.7rem;cursor:pointer;color:var(--cinza)}
+  .popup h2{font-size:1.6rem}
+  .popup h2 span{color:var(--vermelho)}
+  .popup .timer{display:inline-block;background:var(--vermelho);color:#fff;font-family:"Archivo",sans-serif;font-size:1.8rem;font-weight:900;
+    margin:12px 0;padding:4px 18px;border-radius:12px;font-variant-numeric:tabular-nums}
+  .popup .img-slot{aspect-ratio:4/3;margin:8px 0 12px;border-radius:16px}
+  .popup .btn{width:100%;font-size:1rem}
+  .popup .recusar{display:block;margin-top:16px;color:var(--cinza);font-size:.88rem;text-decoration:underline;cursor:pointer}
+  .popup .expirado{display:none;color:var(--vermelho);font-weight:700;margin-top:10px}
+
+  @media (max-width:640px){
+    section{padding:52px 0}
+    .btn{width:100%;padding:18px 20px;font-size:.98rem}
+    .seta{display:none}
+    .topbar{font-size:.82rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     CONFIGURAÇÕES RÁPIDAS (no <script> no final da página):
+     • VSL_DELAY_SEGUNDOS  → segundos até mostrar ofertas/botões
+     • LINK_CHECKOUT_*     → links de pagamento
+     • Imagens: carregadas direto do seu site (mundocentral.online).
+       Para trocar, é só mudar o src de cada <img>.
+     ========================================================= -->
+
+<div class="topbar">
+  <span>🎄 Oferta de Natal com <em>desconto</em> só hoje, <span id="data-hoje"></span> · termina em</span>
+  <span class="relogio" id="contador-topo">10:00</span>
+</div>
+
+<!-- ================= HERO + VSL ================= -->
+<header class="hero">
+  <div class="wrap center">
+    <span class="eyebrow">🎅 +300 personagens editáveis no Canva</span>
+    <h1>Kit com <span class="destaque-txt">+300 Personagens de Natal</span> para Colocar o Rosto de Quem Você Quiser</h1>
+    <p class="sub">Escolha o personagem, coloque a foto pelo Canva, baixe e imprima. Transforme filhos, marido, avós e amigos em Papais Noéis, duendes, renas e bonecos de neve, sem saber nada de edição.</p>
+
+    <!-- ===== VSL (YouTube Shorts, vertical 9:16) =====
+         Para trocar o vídeo, mude o ID depois de /embed/ no src abaixo. -->
+    <div class="vsl">
+      <div class="vsl-frame vertical" id="vsl">
+        <iframe src="https://www.youtube.com/embed/uPY07wK6Of8?rel=0&modestbranding=1&playsinline=1"
+          title="Carinhas de Natal" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <p class="vsl-aviso">🔊 Ative o som e assista até o final</p>
+    </div>
+
+    <!-- Aparece depois do tempo definido em VSL_DELAY_SEGUNDOS -->
+    <div class="delay">
+      <div class="cta-area">
+        <a href="#planos" class="btn pulse">Quero meu acesso</a>
+        <div class="selos"><span>Acesso imediato</span><span>Funciona no celular</span><span>Canva grátis</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Tudo abaixo também espera o tempo da VSL (apague a classe "delay" para deixar a página aberta desde o início) -->
+<main class="delay">
+
+<!-- ================= GALERIA ================= -->
+<section class="branco">
+  <div class="wrap center">
+    <span class="kicker">O que você vai receber</span>
+    <h2 class="titulo-secao">Veja alguns personagens do kit</h2>
+    <p class="sub">Arraste para o lado e veja como ficam com a foto aplicada 👉</p>
+    <div class="carrossel">
+      <button class="seta esq" aria-label="Anterior" onclick="rolar(-1)">‹</button>
+      <div class="trilho" id="trilho">
+        <div class="img-slot" data-label="Galeria 1 — antes e depois"><img src="https://carinhas-natal.mundocentral.online/p/carinhas-natal/assets/pagina/galeria1-v3.webp" alt="Antes e depois com foto aplicada"></div>
+        <div class="img-slot" data-label="Galeria 2 — modelos"><img src="https://carinhas-natal.mundocentral.online/p/carinhas-natal/assets/pagina/galeria2-v3.webp" alt="Modelos de personagens"></div>
+        <div class="img-slot" data-label="Galeria 3 — parede decorada"><img src="https://carinhas-natal.mundocentral.online/p/carinhas-natal/assets/pagina/galeria3-v3.webp" alt="Parede decorada"></div>
+        <div class="img-slot" data-label="Galeria 4 — figuras impressas"><img src="https://carinhas-natal.mundocentral.online/p/carinhas-natal/assets/pagina/galeria4-v3.webp" alt="Figuras impressas"></div>
+        <div class="img-slot" data-label="Galeria 5 — porta decorada"><img src="https://carinhas-natal.mundocentral.online/p/carinhas-natal/assets/pagina/galeria5-v3.webp" alt="Porta decorada"></div>
+        <div class="img-slot" data-label="Galeria 6 — família"><img src="https://carinhas-natal.mundocentral.online/p/carinhas-natal/assets/pagina/galeria6-v3.webp" alt="Família com os personagens"></div>
+      </div>
+      <button class="seta dir" aria-label="Próximo" onclick="rolar(1)">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BENEFÍCIOS ================= -->
+<section>
+  <div class="wrap center">
+    <span class="kicker">Por que todo mundo ama</span>
+    <h2 class="titulo-secao">Fácil, rápido e <span class="destaque-txt">muito divertido</span></h2>
+    <div class="grid">
+      <div class="card"><div class="emoji">🎨</div><h3>Editável no Canva</h3><p>Modelos prontos que funcionam no Canva gratuito, pelo celular ou pelo computador.</p></div>
+      <div class="card"><div class="emoji">🎅</div><h3>+300 personagens</h3><p>Papais Noéis, duendes, renas, bonecos de neve, anjinhos, quebra-nozes e muito mais.</p></div>
+      <div class="card"><div class="emoji">😂</div><h3>Fofos e engraçados</h3><p>Estilos para crianças e adultos, do mais delicado ao mais divertido.</p></div>
+      <div class="card"><div class="emoji">📸</div><h3>É só colocar a foto</h3><p>Encaixe o rosto, ajuste o tamanho e pronto, em poucos minutos.</p></div>
+      <div class="card"><div class="emoji">🖨️</div><h3>Imprima em casa</h3><p>Alta qualidade em impressora comum: A4, papel adesivo ou fotográfico.</p></div>
+      <div class="card"><div class="emoji">📐</div><h3>Do tamanho que quiser</h3><p>De lembrancinhas pequenas a painéis grandes para decorar a festa.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BÔNUS ================= -->
+<section class="branco">
+  <div class="wrap center">
+    <span class="kicker">Exclusivo do Kit Completo</span>
+    <h2 class="titulo-secao">4 bônus exclusivos <span class="destaque-txt">inclusos</span></h2>
+    <p class="sub">Levando o Kit Completo, você recebe tudo isso sem pagar nada a mais.</p>
+
+    <div class="bonus-grid">
+      <div class="bonus-card">
+        <div class="img-slot" data-label="Imagem do Bônus 1"><img src="https://carinhas-natal.mundocentral.online/p/carinhas-natal/assets/pagina/bonus1-v2.webp" alt="Bônus 1"></div>
+        <div class="info"><span class="badge">Bônus 01</span>
+          <h3>100 Artes de Impressão para Decoração</h3>
+          <p>Plaquinhas, toppers, bandeirolas e enfeites prontos para imprimir e decorar a ceia e a casa.</p>
+          <div class="preco-bonus"><s>R$ 27,00</s><b>GRÁTIS</b></div></div>
+      </div>
+      <div class="bonus-card">
+        <div class="img-slot" data-label="Imagem do Bônus 2"><img src="https://carinhas-natal.mundocentral.online/p/carinhas-natal/assets/pagina/bonus2-v2.webp" alt="Bônus 2"></div>
+        <div class="info"><span class="badge">Bônus 02</span>
+          <h3>10 Brincadeiras para Animar a Noite</h3>
+          <p>Jogos simples para crianças e adultos, feitos para arrancar risadas na ceia e na confraternização.</p>
+          <div class="preco-bonus"><s>R$ 19,00</s><b>GRÁTIS</b></div></div>
+      </div>
+      <div class="bonus-card">
+        <div class="img-slot" data-label="Imagem do Bônus 3"><img src="https://carinhas-natal.mundocentral.online/p/carinhas-natal/assets/pagina/bonus3-v2.webp" alt="Bônus 3"></div>
+        <div class="info"><span class="badge">Bônus 03</span>
+          <h3>Bingo de Natal</h3>
+          <p>Cartelas temáticas prontas para imprimir e jogar com a família toda, do mais novo ao mais velho.</p>
+          <div class="preco-bonus"><s>R$ 17,00</s><b>GRÁTIS</b></div></div>
+      </div>
+      <div class="bonus-card">
+        <div class="img-slot" data-label="Imagem do Bônus 4"><img src="https://carinhas-natal.mundocentral.online/p/carinhas-natal/assets/pagina/bonus4-v2.webp" alt="Bônus 4"></div>
+        <div class="info"><span class="badge">Bônus 04</span>
+          <h3>Guia Anti-Caos de Natal</h3>
+          <p>Checklists e cronograma para organizar ceia, presentes e decoração sem correria de última hora.</p>
+          <div class="preco-bonus"><s>R$ 15,00</s><b>GRÁTIS</b></div></div>
+      </div>
+    </div>
+
+    <div class="total-bonus">
+      <p>Valor total dos bônus</p>
+      <strong><s>R$ 78,00</s> <em>Hoje: grátis!</em></strong>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLANOS ================= -->
+<section id="planos">
+  <div class="wrap center">
+    <span class="kicker">Oferta de Natal</span>
+    <h2 class="titulo-secao">Escolha seu Kit de Natal</h2>
+    <p class="sub">Pagamento único · Acesso imediato · Garantia de 7 dias</p>
+
+    <div class="planos-grid">
+      <!-- Kit Básico -->
+      <div class="plano">
+        <h3>Kit Básico</h3>
+        <p class="desc">Só os personagens, sem bônus.</p>
+        <p class="de">De <s>R$ 19,90</s> por</p>
+        <div class="por"><small>R$</small>2,99</div>
+        <div class="unico">pagamento único</div>
+        <ul class="lista">
+          <li>+300 personagens de Natal</li>
+          <li>Acesso pelo Canva</li>
+          <li>Arquivos para baixar e imprimir</li>
+          <li>Acesso imediato</li>
+          <li class="nao">100 Artes de Impressão</li>
+          <li class="nao">10 Brincadeiras para a Noite</li>
+          <li class="nao">Bingo de Natal</li>
+          <li class="nao">Guia Anti-Caos de Natal</li>
+        </ul>
+        <!-- Ao clicar, abre o pop-up oferecendo o Completo com desconto -->
+        <button class="btn outline" onclick="abrirPopup()">Quero o Kit Básico</button>
+        <p class="seguro">Compra segura</p>
+      </div>
+
+      <!-- Kit Completo -->
+      <div class="plano top">
+        <span class="tag">⭐ Mais escolhido</span>
+        <h3>Kit Completo</h3>
+        <p class="desc">Todos os personagens + 4 bônus exclusivos</p>
+        <div class="img-slot" data-label="Imagem do Kit Completo (mockup)"><img src="https://carinhas-natal.mundocentral.online/p/carinhas-natal/assets/pagina/completo-v2.webp" alt="Kit Completo"></div>
+        <p class="de">De <s>R$ 97,90</s> por</p>
+        <div class="por"><small>R$</small>10,00</div>
+        <div class="unico">pagamento único</div>
+        <span class="economia">Você economiza R$ 87,90</span>
+        <ul class="lista">
+          <li>+300 personagens de Natal</li>
+          <li>Acesso pelo Canva</li>
+          <li>Arquivos para baixar e imprimir</li>
+          <li>Acesso imediato</li>
+          <li><b>Bônus 1</b> · 100 Artes de Impressão</li>
+          <li><b>Bônus 2</b> · 10 Brincadeiras para a Noite</li>
+          <li><b>Bônus 3</b> · Bingo de Natal</li>
+          <li><b>Bônus 4</b> · Guia Anti-Caos de Natal</li>
+        </ul>
+        <a href="#" class="btn pulse" data-checkout="completo">Quero o Kit Completo</a>
+        <p class="seguro">Compra segura · Acesso imediato no e-mail</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GARANTIA ================= -->
+<section class="branco">
+  <div class="wrap narrow">
+    <div class="garantia-box">
+      <div class="escudo">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      </div>
+      <h2>Garantia incondicional de 7 dias</h2>
+      <p>Se por qualquer motivo você não gostar do kit, é só pedir o reembolso em até 7 dias após a compra. Você recebe 100% do valor de volta, sem perguntas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq">
+  <div class="wrap narrow">
+    <div class="center"><span class="kicker">Dúvidas</span>
+    <h2 class="titulo-secao" style="margin-bottom:28px">Perguntas frequentes</h2></div>
+    <details><summary>Como vou receber o kit?</summary><p>É um produto 100% digital. Assim que o pagamento é confirmado, o acesso chega no seu e-mail. Nada é enviado pelos Correios.</p></details>
+    <details><summary>Onde posso imprimir?</summary><p>Na impressora de casa ou em qualquer gráfica e papelaria.</p></details>
+    <details><summary>Preciso de máquina de corte?</summary><p>Não. Uma tesoura comum resolve.</p></details>
+    <details><summary>Quantas vezes posso imprimir?</summary><p>Quantas quiser, e ainda pode usar de novo nos próximos Natais.</p></details>
+    <details><summary>Preciso de algum programa ou saber editar?</summary><p>Só do Canva, que é gratuito. Os modelos já vêm prontos, então não precisa saber editar.</p></details>
+    <details><summary>Como recebo os bônus?</summary><p>Os bônus são exclusivos do Kit Completo e chegam junto, no mesmo acesso enviado por e-mail.</p></details>
+    <details><summary>Por quanto tempo terei acesso?</summary><p>O acesso é vitalício, com pagamento único. Sem mensalidade.</p></details>
+  </div>
+</section>
+
+<!-- ================= CHAMADA FINAL ================= -->
+<section style="padding-top:0">
+  <div class="wrap narrow">
+    <div class="final-card">
+      <span class="kicker">Última chamada</span>
+      <h2>Transforme todo mundo em personagem de Natal</h2>
+      <p class="sub">+300 personagens editáveis no Canva e 4 bônus exclusivos. Escolha, coloque a foto e imprima: a surpresa que vai fazer a família inteira rir nesta ceia.</p>
+      <div class="cta-area"><a href="#planos" class="btn pulse">Quero meu kit agora</a></div>
+      <div class="selos"><span>Acesso imediato</span><span>Personalização no Canva</span><span>Garantia de 7 dias</span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>Carinhas de Natal</strong> · +300 personagens de Natal editáveis no Canva</p>
+  <p>© <span id="ano"></span> Carinhas de Natal. Todos os direitos reservados. Imagens meramente ilustrativas.</p>
+</footer>
+
+<!-- ================= POP-UP (ao clicar no Básico / ao sair da página) ================= -->
+<div class="popup-bg" id="popup" onclick="if(event.target===this)fecharPopup()">
+  <div class="popup">
+    <button class="fechar" onclick="fecharPopup()" aria-label="Fechar">×</button>
+    <span class="kicker">Espere!</span>
+    <h2>Oferta única <span>antes de continuar</span></h2>
+    <p style="color:var(--cinza);margin-top:8px">Leve o <b>Kit Completo com os 4 bônus</b> por um preço especial:</p>
+    <div class="timer" id="popup-timer">05:00</div>
+    <div class="img-slot" data-label="Imagem do Kit Completo"><img src="https://carinhas-natal.mundocentral.online/p/carinhas-natal/assets/pagina/completo-v2.webp" alt="Kit Completo"></div>
+    <p class="de">De <s>R$ 10,00</s> por</p>
+    <div class="por" style="color:var(--verde)"><small>R$</small>5,90</div>
+    <div style="margin-top:18px" id="popup-oferta">
+      <a href="#" class="btn pulse" data-checkout="popup">Sim! Quero o Kit Completo</a>
+    </div>
+    <p class="expirado" id="popup-expirado">O tempo acabou e esta oferta não está mais disponível.</p>
+    <a href="#" class="recusar" data-checkout="basico">Não, obrigado. Quero só o Kit Básico por R$ 2,99</a>
+  </div>
+</div>
+
+<script>
+/* ===================== CONFIGURAÇÕES ===================== */
+// Segundos até liberar os botões e o resto da página (0 = tudo aberto desde o início).
+// Ex.: se o pitch da VSL começa aos 8min30s, use 510.
+const VSL_DELAY_SEGUNDOS = 0;
+
+// Links de pagamento
+const LINK_CHECKOUT_BASICO   = "https://SEU-CHECKOUT/kit-basico";
+const LINK_CHECKOUT_COMPLETO = "https://SEU-CHECKOUT/kit-completo";
+const LINK_CHECKOUT_POPUP    = "https://SEU-CHECKOUT/kit-completo-590";
+
+// Minutos do contador da faixa de topo
+const CONTADOR_TOPO_MIN = 10;
+
+// Mostrar o pop-up quando o mouse sai da página (computador)
+const POPUP_NA_SAIDA = true;
+/* ======================================================== */
+
+// Repassa UTMs e parâmetros da URL para os links de checkout
+const params = window.location.search;
+const comParams = url => !params ? url : url + (url.includes("?") ? "&" + params.slice(1) : params);
+const links = {basico:LINK_CHECKOUT_BASICO, completo:LINK_CHECKOUT_COMPLETO, popup:LINK_CHECKOUT_POPUP};
+document.querySelectorAll("[data-checkout]").forEach(a => a.href = comParams(links[a.dataset.checkout]));
+
+// Libera o conteúdo depois do tempo da VSL
+const liberar = () => document.querySelectorAll(".delay").forEach(el => el.classList.add("liberado"));
+VSL_DELAY_SEGUNDOS > 0 ? setTimeout(liberar, VSL_DELAY_SEGUNDOS * 1000) : liberar();
+
+// Imagens que ainda não existem viram um quadro indicando o que vai ali
+document.querySelectorAll(".img-slot img").forEach(img => {
+  const marcar = () => img.parentElement.classList.add("vazio");
+  if (img.complete && img.naturalWidth === 0) marcar();
+  img.addEventListener("error", marcar);
+});
+
+// Carrossel
+function rolar(dir){
+  const t = document.getElementById("trilho");
+  t.scrollBy({left: dir * (t.firstElementChild.offsetWidth + 16), behavior: "smooth"});
+}
+
+// Data de hoje e contador da faixa de topo
+const meses = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const hoje = new Date();
+document.getElementById("data-hoje").textContent = `${hoje.getDate()} de ${meses[hoje.getMonth()]}`;
+const mmss = s => `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+let topo = CONTADOR_TOPO_MIN * 60;
+const elTopo = document.getElementById("contador-topo");
+elTopo.textContent = mmss(topo);
+setInterval(() => { if (topo > 0) elTopo.textContent = mmss(--topo); }, 1000);
+
+// Pop-up com contagem de 5 minutos
+let popupMostrado = false, popupIntervalo = null;
+function abrirPopup(){
+  document.getElementById("popup").classList.add("aberto");
+  popupMostrado = true;
+  if (popupIntervalo) return;
+  let restante = 300;
+  const el = document.getElementById("popup-timer");
+  popupIntervalo = setInterval(() => {
+    el.textContent = mmss(--restante);
+    if (restante <= 0){
+      clearInterval(popupIntervalo);
+      document.getElementById("popup-oferta").style.display = "none";
+      document.getElementById("popup-expirado").style.display = "block";
+    }
+  }, 1000);
+}
+function fecharPopup(){ document.getElementById("popup").classList.remove("aberto"); }
+if (POPUP_NA_SAIDA){
+  document.addEventListener("mouseout", e => {
+    if (!popupMostrado && !e.relatedTarget && e.clientY <= 0) abrirPopup();
+  });
+}
+
+document.getElementById("ano").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
