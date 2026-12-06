@@ -148,6 +148,8 @@
   .lista li.nao{color:#b5b5b5;text-decoration:line-through}
   .lista li.nao::before{content:"✕";background:#e4e1db;color:#fff}
   .lista li b{color:var(--vermelho)}
+  .lista li.app-item{background:var(--verde-claro);border-radius:12px;padding:10px 12px 10px 44px;margin:6px 0}
+  .lista li.app-item::before{content:"📱";background:none;left:10px;top:10px;font-size:1rem}
   .plano .btn{width:100%;font-size:1rem;padding:17px 18px}
   .seguro{margin-top:12px;font-size:.84rem;color:var(--cinza)}
   .seguro::before{content:"🔒 "}
@@ -354,14 +356,15 @@ src="https://www.facebook.com/tr?id=1810524003523964&ev=PageView&noscript=1"
       <div class="plano">
         <h3>Kit Básico</h3>
         <p class="desc">Só os personagens, sem bônus.</p>
-        <p class="de">De <s>R$ 19,90</s> por</p>
-        <div class="por"><small>R$</small>2,99</div>
+        <p class="de">De <s>R$ 27,00</s> por</p>
+        <div class="por"><small>R$</small>10,00</div>
         <div class="unico">pagamento único</div>
         <ul class="lista">
           <li>+300 personagens de Natal</li>
           <li>Acesso pelo Canva</li>
           <li>Arquivos para baixar e imprimir</li>
           <li>Acesso imediato</li>
+          <li class="nao">App Carinhas de Natal</li>
           <li class="nao">100 Artes de Impressão</li>
           <li class="nao">10 Brincadeiras para a Noite</li>
           <li class="nao">Bingo de Natal</li>
@@ -376,17 +379,18 @@ src="https://www.facebook.com/tr?id=1810524003523964&ev=PageView&noscript=1"
       <div class="plano top">
         <span class="tag">⭐ Mais escolhido</span>
         <h3>Kit Completo</h3>
-        <p class="desc">Todos os personagens + 4 bônus exclusivos</p>
+        <p class="desc">Todos os personagens + 4 bônus exclusivos + app</p>
         <div class="img-slot" data-label="Imagem do Kit Completo (mockup)"><img src="https://carinhas-natal.mundocentral.online/p/carinhas-natal/assets/pagina/completo-v2.webp" alt="Kit Completo"></div>
-        <p class="de">De <s>R$ 97,90</s> por</p>
-        <div class="por"><small>R$</small>10,00</div>
+        <p class="de">De <s>R$ 79,00</s> por</p>
+        <div class="por"><small>R$</small>27,00</div>
         <div class="unico">pagamento único</div>
-        <span class="economia">Você economiza R$ 87,90</span>
+        <span class="economia">Você economiza R$ 52,00</span>
         <ul class="lista">
           <li>+300 personagens de Natal</li>
           <li>Acesso pelo Canva</li>
           <li>Arquivos para baixar e imprimir</li>
           <li>Acesso imediato</li>
+          <li class="app-item"><b>App Carinhas de Natal</b> · crie os personagens com as fotos direto no celular</li>
           <li><b>Bônus 1</b> · 100 Artes de Impressão</li>
           <li><b>Bônus 2</b> · 10 Brincadeiras para a Noite</li>
           <li><b>Bônus 3</b> · Bingo de Natal</li>
@@ -453,16 +457,16 @@ src="https://www.facebook.com/tr?id=1810524003523964&ev=PageView&noscript=1"
     <button class="fechar" onclick="fecharPopup()" aria-label="Fechar">×</button>
     <span class="kicker">Espere!</span>
     <h2>Oferta única <span>antes de continuar</span></h2>
-    <p style="color:var(--cinza);margin-top:8px">Leve o <b>Kit Completo com os 4 bônus</b> por um preço especial:</p>
+    <p style="color:var(--cinza);margin-top:8px">Leve o <b>Kit Completo com os 4 bônus e o app</b> por um preço especial:</p>
     <div class="timer" id="popup-timer">05:00</div>
     <div class="img-slot" data-label="Imagem do Kit Completo"><img src="https://carinhas-natal.mundocentral.online/p/carinhas-natal/assets/pagina/completo-v2.webp" alt="Kit Completo"></div>
-    <p class="de">De <s>R$ 10,00</s> por</p>
-    <div class="por" style="color:var(--verde)"><small>R$</small>5,90</div>
+    <p class="de">De <s>R$ 27,00</s> por</p>
+    <div class="por" style="color:var(--verde)"><small>R$</small>17,00</div>
     <div style="margin-top:18px" id="popup-oferta">
       <a href="#" class="btn pulse" data-checkout="popup">Sim! Quero o Kit Completo</a>
     </div>
     <p class="expirado" id="popup-expirado">O tempo acabou e esta oferta não está mais disponível.</p>
-    <a href="#" class="recusar" data-checkout="basico">Não, obrigado. Quero só o Kit Básico por R$ 2,99</a>
+    <a href="#" class="recusar" data-checkout="basico">Não, obrigado. Quero só o Kit Básico por R$ 10,00</a>
   </div>
 </div>
 
@@ -492,9 +496,9 @@ document.querySelectorAll("[data-checkout]").forEach(a => a.href = comParams(lin
 
 // Meta Pixel: InitiateCheckout ao clicar em qualquer botão de compra
 const ofertas = {
-  basico:   {content_name:"Kit Básico",            value:2.99},
-  completo: {content_name:"Kit Completo",          value:10.00},
-  popup:    {content_name:"Kit Completo (pop-up)", value:5.90}
+  basico:   {content_name:"Kit Básico",            value:10.00},
+  completo: {content_name:"Kit Completo",          value:27.00},
+  popup:    {content_name:"Kit Completo (pop-up)", value:17.00}
 };
 document.querySelectorAll("[data-checkout]").forEach(a => a.addEventListener("click", () => {
   const o = ofertas[a.dataset.checkout];
