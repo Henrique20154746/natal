@@ -54,7 +54,7 @@
   .vsl-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--raio);overflow:hidden;background:#111;
     box-shadow:0 24px 50px -22px rgba(0,0,0,.45)}
   .vsl.horizontal{max-width:820px}
-  .vsl-frame.vertical{aspect-ratio:9/16;max-width:380px;margin:0 auto}
+  .vsl-frame.vertical{aspect-ratio:9/16;width:100%;max-width:min(380px, calc(78vh * 9 / 16));margin:0 auto}
   .vsl-frame iframe,.vsl-frame video{position:absolute;inset:0;width:100%;height:100%;border:0}
   .vsl-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
     color:#fff;text-align:center;padding:20px;background:linear-gradient(160deg,#7f1d1d 0%,var(--vermelho) 45%,var(--verde) 100%)}
@@ -238,12 +238,13 @@ src="https://www.facebook.com/tr?id=1810524003523964&ev=PageView&noscript=1"
     <h1>Kit com <span class="destaque-txt">+300 Personagens de Natal</span> para Colocar o Rosto de Quem Você Quiser</h1>
     <p class="sub">Escolha o personagem, coloque a foto pelo Canva, baixe e imprima. Transforme filhos, marido, avós e amigos em Papais Noéis, duendes, renas e bonecos de neve, sem saber nada de edição.</p>
 
-    <!-- ===== VSL (YouTube Shorts, vertical 9:16) =====
-         Para trocar o vídeo, mude o ID depois de /embed/ no src abaixo. -->
+    <!-- ===== VSL (Vimeo, vertical 9:16) =====
+         Para trocar o vídeo, mude o número depois de /video/ no src abaixo. -->
     <div class="vsl">
       <div class="vsl-frame vertical" id="vsl">
-        <iframe src="https://www.youtube.com/embed/uPY07wK6Of8?rel=0&modestbranding=1&playsinline=1"
-          title="Carinhas de Natal" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        <iframe src="https://player.vimeo.com/video/1253096305?autopause=0&amp;player_id=0&amp;app_id=58479&amp;playsinline=1"
+          title="Carinhas de Natal" frameborder="0"
+          allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
           referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
       <p class="vsl-aviso">🔊 Ative o som e assista até o final</p>
@@ -558,5 +559,6 @@ if (POPUP_NA_SAIDA){
 
 document.getElementById("ano").textContent = new Date().getFullYear();
 </script>
+<script src="https://player.vimeo.com/api/player.js"></script>
 </body>
 </html>
