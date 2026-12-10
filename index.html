@@ -175,19 +175,6 @@
   footer strong{color:#fff}
   footer p+p{margin-top:8px}
 
-  /* ---------- Pop-up ---------- */
-  .popup-bg{position:fixed;inset:0;background:rgba(10,15,10,.72);display:none;align-items:center;justify-content:center;padding:18px;z-index:99}
-  .popup-bg.aberto{display:flex}
-  .popup{background:#fff;border-radius:24px;max-width:440px;width:100%;padding:30px 24px;text-align:center;position:relative;max-height:94vh;overflow:auto}
-  .popup .fechar{position:absolute;top:10px;right:14px;border:0;background:none;font-size:1.7rem;cursor:pointer;color:var(--cinza)}
-  .popup h2{font-size:1.6rem}
-  .popup h2 span{color:var(--vermelho)}
-  .popup .timer{display:inline-block;background:var(--vermelho);color:#fff;font-family:"Archivo",sans-serif;font-size:1.8rem;font-weight:900;
-    margin:12px 0;padding:4px 18px;border-radius:12px;font-variant-numeric:tabular-nums}
-  .popup .img-slot{aspect-ratio:16/9;margin:8px 0 12px;border-radius:16px}
-  .popup .btn{width:100%;font-size:1rem}
-  .popup .recusar{display:block;margin-top:16px;color:var(--cinza);font-size:.88rem;text-decoration:underline;cursor:pointer}
-  .popup .expirado{display:none;color:var(--vermelho);font-weight:700;margin-top:10px}
 
   @media (max-width:640px){
     section{padding:52px 0}
@@ -368,8 +355,7 @@ src="https://www.facebook.com/tr?id=1810524003523964&ev=PageView&noscript=1"
           <li class="nao">Bingo de Natal</li>
           <li class="nao">Guia Anti-Caos de Natal</li>
         </ul>
-        <!-- Ao clicar, abre o pop-up oferecendo o Completo com desconto -->
-        <button class="btn outline" onclick="abrirPopup()">Quero o Kit Básico</button>
+        <a href="#" class="btn outline" data-checkout="basico">Quero o Kit Básico</a>
         <p class="seguro">Compra segura</p>
       </div>
 
@@ -448,25 +434,6 @@ src="https://www.facebook.com/tr?id=1810524003523964&ev=PageView&noscript=1"
   <p>© <span id="ano"></span> Carinhas de Natal. Todos os direitos reservados. Imagens meramente ilustrativas.</p>
 </footer>
 
-<!-- ================= POP-UP (ao clicar no Básico / ao sair da página) ================= -->
-<div class="popup-bg" id="popup" onclick="if(event.target===this)fecharPopup()">
-  <div class="popup">
-    <button class="fechar" onclick="fecharPopup()" aria-label="Fechar">×</button>
-    <span class="kicker">Espere!</span>
-    <h2>Oferta única <span>antes de continuar</span></h2>
-    <p style="color:var(--cinza);margin-top:8px">Leve o <b>Kit Completo com os 4 bônus</b> por um preço especial:</p>
-    <div class="timer" id="popup-timer">05:00</div>
-    <div class="img-slot" data-label="Imagem do Kit Completo"><img src="assets/kit-completo-1000.webp" alt="Kit Completo"></div>
-    <p class="de">De <s>R$ 19,90</s> por</p>
-    <div class="por" style="color:var(--verde)"><small>R$</small>17,00</div>
-    <div style="margin-top:18px" id="popup-oferta">
-      <a href="#" class="btn pulse" data-checkout="popup">Sim! Quero o Kit Completo</a>
-    </div>
-    <p class="expirado" id="popup-expirado">O tempo acabou e esta oferta não está mais disponível.</p>
-    <a href="#" class="recusar" data-checkout="basico">Não, obrigado. Quero só o Kit Básico por R$ 10,00</a>
-  </div>
-</div>
-
 <script>
 /* ===================== CONFIGURAÇÕES ===================== */
 // Segundos até liberar os botões e o resto da página (0 = tudo aberto desde o início).
@@ -476,26 +443,22 @@ const VSL_DELAY_SEGUNDOS = 0;
 // Links de pagamento
 const LINK_CHECKOUT_BASICO   = "https://pay.wiapy.com/7KVhJ8mKHr0";
 const LINK_CHECKOUT_COMPLETO = "https://pay.wiapy.com/nKYzSQPKou";
-const LINK_CHECKOUT_POPUP    = "https://pay.wiapy.com/q7ufdW5Vb93";
 
 // Minutos do contador da faixa de topo
 const CONTADOR_TOPO_MIN = 10;
 
-// Mostrar o pop-up quando o mouse sai da página (computador)
-const POPUP_NA_SAIDA = true;
 /* ======================================================== */
 
 // Repassa UTMs e parâmetros da URL para os links de checkout
 const params = window.location.search;
 const comParams = url => !params ? url : url + (url.includes("?") ? "&" + params.slice(1) : params);
-const links = {basico:LINK_CHECKOUT_BASICO, completo:LINK_CHECKOUT_COMPLETO, popup:LINK_CHECKOUT_POPUP};
+const links = {basico:LINK_CHECKOUT_BASICO, completo:LINK_CHECKOUT_COMPLETO};
 document.querySelectorAll("[data-checkout]").forEach(a => a.href = comParams(links[a.dataset.checkout]));
 
 // Meta Pixel: InitiateCheckout ao clicar em qualquer botão de compra
 const ofertas = {
   basico:   {content_name:"Kit Básico",            value:10.00},
-  completo: {content_name:"Kit Completo",          value:19.90},
-  popup:    {content_name:"Kit Completo (pop-up)", value:17.00}
+  completo: {content_name:"Kit Completo",          value:19.90}
 };
 document.querySelectorAll("[data-checkout]").forEach(a => a.addEventListener("click", () => {
   const o = ofertas[a.dataset.checkout];
@@ -529,29 +492,6 @@ const elTopo = document.getElementById("contador-topo");
 elTopo.textContent = mmss(topo);
 setInterval(() => { if (topo > 0) elTopo.textContent = mmss(--topo); }, 1000);
 
-// Pop-up com contagem de 5 minutos
-let popupMostrado = false, popupIntervalo = null;
-function abrirPopup(){
-  document.getElementById("popup").classList.add("aberto");
-  popupMostrado = true;
-  if (popupIntervalo) return;
-  let restante = 300;
-  const el = document.getElementById("popup-timer");
-  popupIntervalo = setInterval(() => {
-    el.textContent = mmss(--restante);
-    if (restante <= 0){
-      clearInterval(popupIntervalo);
-      document.getElementById("popup-oferta").style.display = "none";
-      document.getElementById("popup-expirado").style.display = "block";
-    }
-  }, 1000);
-}
-function fecharPopup(){ document.getElementById("popup").classList.remove("aberto"); }
-if (POPUP_NA_SAIDA){
-  document.addEventListener("mouseout", e => {
-    if (!popupMostrado && !e.relatedTarget && e.clientY <= 0) abrirPopup();
-  });
-}
 
 document.getElementById("ano").textContent = new Date().getFullYear();
 </script>
