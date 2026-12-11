@@ -108,7 +108,8 @@
   .card p{color:var(--cinza);font-size:.97rem}
 
   /* ---------- Bônus ---------- */
-  .bonus-grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:36px;text-align:left}
+  .bonus-grid{display:grid;gap:22px;grid-template-columns:1fr;margin-top:36px;text-align:left;max-width:860px;margin-left:auto;margin-right:auto}
+  @media (min-width:640px){.bonus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .bonus-card{background:#fff;border:1px solid var(--borda);border-radius:var(--raio);overflow:hidden;display:flex;flex-direction:column;
     box-shadow:0 10px 30px -20px rgba(0,0,0,.25)}
   .bonus-card .img-slot{aspect-ratio:16/9}
