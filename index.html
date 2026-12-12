@@ -127,6 +127,12 @@
   .total-bonus s{opacity:.7;font-size:1.2rem;margin-right:8px}
   .total-bonus em{font-style:normal;color:var(--dourado)}
 
+  .dep-grid{display:grid;gap:18px;grid-template-columns:1fr;margin-top:34px;align-items:start;max-width:860px;margin-left:auto;margin-right:auto}
+  @media (min-width:640px){.dep-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .dep-card{margin:0;border-radius:var(--raio);overflow:hidden;border:1px solid var(--borda);box-shadow:0 10px 30px -20px rgba(0,0,0,.3);background:#fff}
+  .dep-card img{width:100%;height:auto}
+  .dep-card figcaption{padding:10px 14px;font-size:.82rem;color:var(--cinza);background:var(--fundo);border-top:1px solid var(--borda)}
+  .dep-nota{margin-top:18px;font-size:.85rem;color:var(--cinza)}
   /* ---------- Planos ---------- */
   .planos-grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:40px;align-items:start;max-width:860px;margin-left:auto;margin-right:auto}
   .plano{background:#fff;border:2px solid var(--borda);border-radius:24px;padding:32px 26px;text-align:center;position:relative}
@@ -328,6 +334,34 @@ src="https://www.facebook.com/tr?id=1810524003523964&ev=PageView&noscript=1"
       <p>Os 4 bônus vêm junto com o Kit Completo</p>
       <strong><em>Sem pagar nada a mais</em></strong>
     </div>
+  </div>
+</section>
+
+<!-- ================= DEPOIMENTOS ================= -->
+<section class="branco">
+  <div class="wrap center">
+    <span class="kicker">Quem já comprou</span>
+    <h2 class="titulo-secao">Mensagens de <span class="destaque-txt">clientes</span></h2>
+    <p class="sub">Quem compra, monta e recomenda.</p>
+    <div class="dep-grid">
+      <figure class="dep-card">
+        <img src="assets/depoimento-1.webp" alt="Recriação ilustrativa de mensagem de cliente" loading="lazy">
+        <figcaption>Recriação ilustrativa de uma mensagem real de cliente</figcaption>
+      </figure>
+      <figure class="dep-card">
+        <img src="assets/depoimento-2.webp" alt="Recriação ilustrativa de mensagem de cliente" loading="lazy">
+        <figcaption>Recriação ilustrativa de uma mensagem real de cliente</figcaption>
+      </figure>
+      <figure class="dep-card">
+        <img src="assets/depoimento-3.webp" alt="Recriação ilustrativa de mensagem de cliente" loading="lazy">
+        <figcaption>Recriação ilustrativa de uma mensagem real de cliente</figcaption>
+      </figure>
+      <figure class="dep-card">
+        <img src="assets/depoimento-4.webp" alt="Recriação ilustrativa de mensagem de cliente" loading="lazy">
+        <figcaption>Recriação ilustrativa de uma mensagem real de cliente</figcaption>
+      </figure>
+    </div>
+    <p class="dep-nota">Imagens recriadas com IA a partir de mensagens reais, publicadas com autorização das clientes.</p>
   </div>
 </section>
 
