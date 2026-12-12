@@ -127,8 +127,7 @@
   .total-bonus s{opacity:.7;font-size:1.2rem;margin-right:8px}
   .total-bonus em{font-style:normal;color:var(--dourado)}
 
-  .dep-grid{display:grid;gap:18px;grid-template-columns:1fr;margin-top:34px;align-items:start;max-width:860px;margin-left:auto;margin-right:auto}
-  @media (min-width:640px){.dep-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .trilho .dep-card{flex:0 0 78%;max-width:330px;scroll-snap-align:center;align-self:flex-start}
   .dep-card{margin:0;border-radius:var(--raio);overflow:hidden;border:1px solid var(--borda);box-shadow:0 10px 30px -20px rgba(0,0,0,.3);background:#fff}
   .dep-card img{width:100%;height:auto}
   .dep-card figcaption{padding:10px 14px;font-size:.82rem;color:var(--cinza);background:var(--fundo);border-top:1px solid var(--borda)}
@@ -343,7 +342,9 @@ src="https://www.facebook.com/tr?id=1810524003523964&ev=PageView&noscript=1"
     <span class="kicker">Quem já comprou</span>
     <h2 class="titulo-secao">Mensagens de <span class="destaque-txt">clientes</span></h2>
     <p class="sub">Quem compra, monta e recomenda.</p>
-    <div class="dep-grid">
+    <div class="carrossel">
+      <button class="seta esq" aria-label="Anterior" onclick="rolar(-1,'trilho-dep')">‹</button>
+      <div class="trilho" id="trilho-dep">
       <figure class="dep-card">
         <img src="assets/depoimento-1.webp" alt="Recriação ilustrativa de mensagem de cliente" loading="lazy">
         <figcaption>Recriação ilustrativa de uma mensagem real de cliente</figcaption>
@@ -360,6 +361,8 @@ src="https://www.facebook.com/tr?id=1810524003523964&ev=PageView&noscript=1"
         <img src="assets/depoimento-4.webp" alt="Recriação ilustrativa de mensagem de cliente" loading="lazy">
         <figcaption>Recriação ilustrativa de uma mensagem real de cliente</figcaption>
       </figure>
+      </div>
+      <button class="seta dir" aria-label="Próximo" onclick="rolar(1,'trilho-dep')">›</button>
     </div>
     <p class="dep-nota">Imagens recriadas com IA a partir de mensagens reais, publicadas com autorização das clientes.</p>
   </div>
@@ -512,8 +515,8 @@ document.querySelectorAll(".img-slot img").forEach(img => {
 });
 
 // Carrossel
-function rolar(dir){
-  const t = document.getElementById("trilho");
+function rolar(dir, id = "trilho"){
+  const t = document.getElementById(id);
   t.scrollBy({left: dir * (t.firstElementChild.offsetWidth + 16), behavior: "smooth"});
 }
 
